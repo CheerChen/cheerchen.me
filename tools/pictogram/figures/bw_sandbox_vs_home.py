@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pictogram import *  # noqa: E402,F403
 
-OUT = "content/posts/bitwarden-cleanup-with-agents/sandbox-vs-home.svg"
+OUT = "content/posts/bitwarden-cleanup-grok-bot-icloud-imap/sandbox-vs-home.svg"
 G = 470
 
 

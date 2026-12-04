@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">One Local Worker and Remote Coordinator</title>
+  <desc id="desc">The coordinator hands one account at a time to a local agent with Bitwarden CLI and task-template.md. The worker fetches email codes from the dedicated inbox over IMAP, the human relays SMS and old-inbox codes, and result.json goes to the remote Grok Bot coordinator.</desc>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;fill:#1f4a33}
+    .title{font-size:30px;font-weight:700}
+    .tag{font-size:14px;font-weight:700;letter-spacing:1.5px}
+    .cap{font-size:18px;font-weight:600}
+    .b{font-size:19px;font-weight:700}
+    .h{font-size:17px;font-weight:700}
+    .t{font-size:16px}
+    .s{font-size:14px}
+    .t-dim{font-size:16px;fill:#6b7f72}
+    .s-dim{font-size:14px;fill:#6b7f72}
+    .sign{font-size:15px;font-weight:700}
+    .num{font-size:15px;font-weight:700;fill:#ffffff}
+  </style>
+  <rect width="1200" height="540" fill="#fbfbf7"/>
+<text x="600" y="56" class="title" text-anchor="middle">One Local Worker + Remote Coordinator</text>
+<rect x="40" y="86" width="690" height="420" rx="22" fill="#ffffff" stroke="#1f4a33" stroke-width="3"/><text x="70" y="124" class="tag" fill="#3e9f3a">LOCAL MAC</text>
+<rect x="68" y="140" width="200" height="54" rx="12" fill="#d6ecc9" stroke="#1f4a33" stroke-width="3"/>
+<text x="168" y="173" class="h" text-anchor="middle">Bitwarden CLI</text>
+<rect x="290" y="140" width="200" height="54" rx="12" fill="#ffffff" stroke="#1f4a33" stroke-width="3"/>
+<text x="390" y="173" class="h" text-anchor="middle">task-template.md</text>
+<line x1="168" y1="194" x2="168" y2="224" stroke="#1f4a33" stroke-width="3" stroke-linecap="round"/><path d="M163.7,215.0 L168.0,224.0 L172.3,215.0" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="390" y1="194" x2="390" y2="224" stroke="#1f4a33" stroke-width="3" stroke-linecap="round"/><path d="M385.7,215.0 L390.0,224.0 L394.3,215.0" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="68" y="230" width="448" height="164" rx="14" fill="#ffffff" stroke="#1f4a33" stroke-width="3" stroke-dasharray="6,6"/>
+<text x="86" y="258" class="tag" fill="#3e9f3a">ONE AGENT + EGO-BROWSER</text>
+<rect x="82" y="290" width="420" height="52" rx="10" fill="#eef1ea" stroke="#1f4a33" stroke-width="2.5"/><circle cx="108" cy="316" r="15" fill="#3e9f3a" stroke="#1f4a33" stroke-width="3"/><text x="108" y="321" class="num" text-anchor="middle">1</text><text x="134" y="322" class="h">Worker</text><rect x="380" y="300" width="108" height="32" rx="8" fill="#fbefb6" stroke="#1f4a33" stroke-width="2"/><text x="434" y="321" class="s" font-weight="700" text-anchor="middle">wait OTP</text>
+<rect x="538" y="262" width="176" height="52" rx="10" fill="#d6ecc9" stroke="#1f4a33" stroke-width="2.5"/><text x="626" y="294" class="h" text-anchor="middle">IMAP otp script</text>
+<rect x="538" y="336" width="176" height="52" rx="10" fill="#ffffff" stroke="#1f4a33" stroke-width="2.5"/><text x="626" y="368" class="h" text-anchor="middle">result.json</text>
+<path d="M502.0,304.0 L520.0,304.0 L520.0,288.0 L536.0,288.0" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.0,292.3 L536.0,288.0 L527.0,283.7" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502.0,330.0 L520.0,330.0 L520.0,362.0 L536.0,362.0" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.0,366.3 L536.0,362.0 L527.0,357.7" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="86" width="390" height="420" rx="22" fill="#ffffff" stroke="#1f4a33" stroke-width="3"/><text x="800" y="124" class="tag" fill="#1f4a33">INBOX + HUMAN + GROK BOT</text>
+<rect x="798" y="156" width="334" height="72" rx="12" fill="#d6ecc9" stroke="#1f4a33" stroke-width="3"/>
+<text x="965" y="186" class="h" text-anchor="middle">Dedicated Inbox</text>
+<text x="965" y="212" class="s" text-anchor="middle">IMAP · app password</text>
+<rect x="798" y="266" width="334" height="72" rx="12" fill="#fbefb6" stroke="#1f4a33" stroke-width="3"/>
+<text x="965" y="308" class="h" text-anchor="middle">Human (SMS &amp; Old Inbox)</text>
+<rect x="798" y="376" width="334" height="96" rx="12" fill="#ffffff" stroke="#1f4a33" stroke-width="3"/>
+<text x="965" y="410" class="h" text-anchor="middle">Coordinator → Bitwarden</text>
+<rect x="828" y="426" width="274" height="30" rx="6" fill="#1f4a33"/>
+<text x="965" y="446" class="s" font-weight="700" text-anchor="middle" style="fill:#ffffff">[Cleaned] · [Closed] · [Skip]</text>
+<path d="M714.0,288.0 L744.0,288.0 L744.0,192.0 L796.0,192.0" fill="none" stroke="#3e9f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M787.0,196.3 L796.0,192.0 L787.0,187.7" fill="none" stroke="#3e9f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="796" y1="321" x2="504" y2="321" stroke="#e9c32b" stroke-width="3" stroke-linecap="round" stroke-dasharray="5,5"/><path d="M513.0,316.7 L504.0,321.0 L513.0,325.3" fill="none" stroke="#e9c32b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M714.0,362.0 L758.0,362.0 L758.0,424.0 L796.0,424.0" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M787.0,428.3 L796.0,424.0 L787.0,419.7" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
