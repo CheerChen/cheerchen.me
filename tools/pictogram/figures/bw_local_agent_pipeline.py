@@ -1,11 +1,17 @@
-"""Bitwarden cleanup post: local Mac parallel workers + remote coordinator architecture."""
+"""Bitwarden cleanup post: local Mac workers + remote coordinator.
+
+Writes two figures: a single-worker version for the main text and a
+parallel (3-worker) version for the concurrency appendix.
+"""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pictogram import *  # noqa: E402,F403
 
-OUT = "content/posts/bitwarden-cleanup-with-agents/local-agent-pipeline.svg"
+BUNDLE = "content/posts/bitwarden-cleanup-grok-bot-icloud-imap"
+OUT_PARALLEL = f"{BUNDLE}/local-agent-pipeline.svg"
+OUT_SINGLE = f"{BUNDLE}/local-agent-single.svg"
 
 
 def box(x, y, w, h, fill=WHITE, rx=12, stroke_w=3, dashed=False):
@@ -52,63 +58,78 @@ def file_pill(x, y, name, fill=LYELLOW):
     return s
 
 
-b = ['<text x="600" y="56" class="title" text-anchor="middle">Local Mac Workers + Remote Coordinator</text>']
+def common_left(b, title, bw_label):
+    b.append(f'<text x="600" y="56" class="title" text-anchor="middle">{title}</text>')
+    b.append(panel(40, 86, 690, 420, "LOCAL MAC", GREEN))
+    b.append(box(68, 140, 200, 54, fill=LGREEN))
+    b.append(f'<text x="168" y="173" class="h" text-anchor="middle">{bw_label}</text>')
+    b.append(box(290, 140, 200, 54, fill=WHITE))
+    b.append('<text x="390" y="173" class="h" text-anchor="middle">task-template.md</text>')
+    b.append(line_arrow(168, 194, 168, 224))
+    b.append(line_arrow(390, 194, 390, 224))
 
-# Left panel: Local Mac
-b.append(panel(40, 86, 690, 420, "LOCAL MAC", GREEN))
 
-b.append(box(68, 140, 200, 54, fill=LGREEN))
-b.append('<text x="168" y="173" class="h" text-anchor="middle">Bitwarden CLI (600)</text>')
+def common_right(b):
+    b.append(panel(770, 86, 390, 420, "INBOX + HUMAN + GROK BOT", INK))
+    b.append(box(798, 156, 334, 72, fill=LGREEN))
+    b.append('<text x="965" y="186" class="h" text-anchor="middle">Dedicated Inbox</text>')
+    b.append('<text x="965" y="212" class="s" text-anchor="middle">IMAP · app password</text>')
+    b.append(box(798, 266, 334, 72, fill=LYELLOW))
+    b.append('<text x="965" y="308" class="h" text-anchor="middle">Human (SMS &amp; Old Inbox)</text>')
+    b.append(box(798, 376, 334, 96, fill=WHITE))
+    b.append('<text x="965" y="410" class="h" text-anchor="middle">Coordinator → Bitwarden</text>')
+    b.append(f'<rect x="828" y="426" width="274" height="30" rx="6" fill="{INK}"/>')
+    b.append(f'<text x="965" y="446" class="s" font-weight="700" text-anchor="middle" style="fill:{WHITE}">[Cleaned] · [Closed] · [Skip]</text>')
 
-b.append(box(290, 140, 200, 54, fill=WHITE))
-b.append('<text x="390" y="173" class="h" text-anchor="middle">task-template.md</text>')
 
-b.append(line_arrow(168, 194, 168, 224))
-b.append(line_arrow(390, 194, 390, 224))
-
-# Parallel workers container
+# Parallel version (appendix)
+b = []
+common_left(b, "Local Mac Workers + Remote Coordinator", "bw + 600 temp file")
 b.append(box(68, 230, 448, 246, fill=WHITE, rx=14, dashed=True))
 b.append('<text x="86" y="258" class="tag" fill="#3e9f3a">PARALLEL AGENTS + EGO-BROWSER</text>')
-b.append(worker_row(82, 272, 1, "Worker 1", "page.fill", LGREEN))
+b.append(worker_row(82, 272, 1, "Worker 1", "wait SMS", LYELLOW))
 b.append(worker_row(82, 338, 2, "Worker 2", "wait OTP", LYELLOW))
 b.append(worker_row(82, 404, 3, "Worker 3", "done", LGREEN))
-
-# File pills
-b.append(file_pill(538, 272, "need-otp.json", LYELLOW))
-b.append(file_pill(538, 338, "otp.txt", LGREEN))
+b.append(file_pill(538, 338, "IMAP otp script", LGREEN))
 b.append(file_pill(538, 404, "result.json", WHITE))
-
-b.append(line_arrow(502, 298, 536, 298))
-b.append(line_arrow(536, 364, 502, 364))
+b.append(line_arrow(502, 364, 536, 364))
 b.append(line_arrow(502, 430, 536, 430))
-
-# Right panel: Remote Server + Human
-b.append(panel(770, 86, 390, 420, "REMOTE GROK BOT + HUMAN", INK))
-
-b.append(box(798, 156, 334, 72, fill=LGREEN))
-b.append('<text x="965" y="198" class="h" text-anchor="middle">Bot Inbox + Email Routine</text>')
-
-b.append(box(798, 266, 334, 72, fill=LYELLOW))
-b.append('<text x="965" y="308" class="h" text-anchor="middle">Human (SMS &amp; Decisions)</text>')
-
-b.append(box(798, 376, 334, 96, fill=WHITE))
-b.append('<text x="965" y="410" class="h" text-anchor="middle">Coordinator → Bitwarden</text>')
-b.append(f'<rect x="828" y="426" width="274" height="30" rx="6" fill="{INK}"/>')
-b.append(f'<text x="965" y="446" class="s" font-weight="700" text-anchor="middle" style="fill:{WHITE}">[Cleaned] · [Closed] · [Skip]</text>')
-
-# Cross-panel arrows
-b.append(ortho_arrow([(714, 298), (744, 298), (744, 184), (796, 184)], color=INK, dashed=True))
-b.append(ortho_arrow([(796, 206), (758, 206), (758, 354), (714, 354)], color=GREEN))
-b.append(ortho_arrow([(796, 302), (758, 302), (758, 374), (714, 374)], color=YELLOW))
+common_right(b)
+b.append(ortho_arrow([(714, 352), (744, 352), (744, 192), (796, 192)], color=GREEN))
+b.append(line_arrow(796, 298, 504, 298, color=YELLOW, dashed=True))
 b.append(line_arrow(714, 430, 796, 430, color=INK))
-
 write(
-    OUT,
+    OUT_PARALLEL,
     svg(
         1200,
         540,
         "Local Mac Workers and Remote Coordinator",
-        "Local Mac runs parallel agents with Bitwarden CLI and task-template.md, exchanging need-otp.json, otp.txt, and result.json with the remote Grok Bot and human.",
+        "Local Mac runs parallel agents with Bitwarden CLI and task-template.md. Workers fetch email codes from the dedicated inbox over IMAP, the human relays SMS and old-inbox codes, and result.json goes to the remote Grok Bot coordinator.",
+        b,
+    ),
+)
+
+# Single-worker version (main text)
+b = []
+common_left(b, "One Local Worker + Remote Coordinator", "Bitwarden CLI")
+b.append(box(68, 230, 448, 164, fill=WHITE, rx=14, dashed=True))
+b.append('<text x="86" y="258" class="tag" fill="#3e9f3a">ONE AGENT + EGO-BROWSER</text>')
+b.append(worker_row(82, 290, 1, "Worker", "wait OTP", LYELLOW))
+b.append(file_pill(538, 262, "IMAP otp script", LGREEN))
+b.append(file_pill(538, 336, "result.json", WHITE))
+b.append(ortho_arrow([(502, 304), (520, 304), (520, 288), (536, 288)]))
+b.append(ortho_arrow([(502, 330), (520, 330), (520, 362), (536, 362)]))
+common_right(b)
+b.append(ortho_arrow([(714, 288), (744, 288), (744, 192), (796, 192)], color=GREEN))
+b.append(line_arrow(796, 321, 504, 321, color=YELLOW, dashed=True))
+b.append(ortho_arrow([(714, 362), (758, 362), (758, 424), (796, 424)], color=INK))
+write(
+    OUT_SINGLE,
+    svg(
+        1200,
+        540,
+        "One Local Worker and Remote Coordinator",
+        "The coordinator hands one account at a time to a local agent with Bitwarden CLI and task-template.md. The worker fetches email codes from the dedicated inbox over IMAP, the human relays SMS and old-inbox codes, and result.json goes to the remote Grok Bot coordinator.",
         b,
     ),
 )
