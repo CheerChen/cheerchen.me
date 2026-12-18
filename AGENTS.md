@@ -20,6 +20,7 @@ When creating or editing blog posts:
 5. When a slug is used in a language for the first time, create `content/tags/<slug>/_index.<lang>.md` with the title from `TAXONOMY.md`.
 6. Add a new category only when the post clearly does not fit the existing taxonomy.
 7. Tags can be more flexible, but reuse existing slugs/tags when possible.
+8. `index.en.md` needs a `description` (max 180 characters, checked by `scripts/check-content.py`): a one- or two-sentence hook shown on the home-page card. Without it the card falls back to Hugo's auto summary, which is ~500 characters in English. `seo_description` stays the separate, longer meta description. zh/ja don't need one.
 
 ## Languages
 

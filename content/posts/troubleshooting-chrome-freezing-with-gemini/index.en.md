@@ -2,6 +2,7 @@
 date = '2025-07-12T05:25:26+09:00'
 draft = false
 title = "I Couldn't Take It Anymore! Troubleshooting a Chrome Freeze and Filing an Official Bug with Gemini"
+description = "Every time I launched Chrome, it froze for one to two minutes, and reinstalling did nothing. So I had Gemini walk me through profiling it, all the way to a Chromium bug report."
 seo_description = "A detailed walkthrough of using Gemini to troubleshoot and resolve a Chrome startup freeze, from issue analysis and tool selection to UIforETW performance profiling and filing an official Chromium bug report."
 tags = ["AI", "Chrome", "Gemini", "troubleshooting"]
 categories = ["ai-collab"]

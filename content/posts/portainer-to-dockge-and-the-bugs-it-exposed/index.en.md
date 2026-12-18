@@ -2,6 +2,7 @@
 date = '2026-05-29T10:00:00+09:00'
 draft = false
 title = "Ditching Portainer for Dockge: What the Abstraction Hides Is the Most Expensive Part"
+description = "Three years of Portainer on a Raspberry Pi, then I moved everything to Dockge. The move surfaced three problems the old UI had been hiding all along."
 seo_description = "A complete retrospective of migrating three years of Portainer workloads to Dockge: migration strategy, immutable tag deployment workflows, three hidden issues exposed (empty kodexplorer webroot, stump SQLite migration deadlock, missing Raspberry Pi cgroup memory accounting), and solving DLNA coexistence for Jellyfin and Emby via macvlan."
 tags = ["Docker", "Homelab", "raspberry-pi", "best-practices"]
 categories = ["tech"]

@@ -2,6 +2,7 @@
 date = '2025-09-18T12:00:00+09:00'
 draft = false
 title = 'Exporting PR Context! Introducing the Custom CLI Tool "pr-dump"'
+description = "Writing PR reviews in Japanese as a non-native speaker, I kept pasting PR context into AI by hand. So I built pr-dump to do it in one command."
 seo_description = "An in-depth look at the development background, features, and usage examples of 'pr-dump', a custom CLI tool that consolidates a GitHub pull request's entire context—metadata, comments, and diff—into a single text file to boost AI code review efficiency."
 tags = ["AI", "GitHub", "dev-tools"]
 categories = ["ai-collab"]

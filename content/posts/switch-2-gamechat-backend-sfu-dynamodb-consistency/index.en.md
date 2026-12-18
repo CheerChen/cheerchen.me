@@ -2,6 +2,7 @@
 date = '2026-06-26T20:30:00+09:00'
 draft = false
 title = 'Dissecting the Switch 2 GameChat Backend: Multi-Region SFU and DynamoDB Consistency Trade-offs'
+description = "Nintendo rarely talks about its backends. The Switch 2 GameChat talk used nothing but well-known AWS parts, and three design decisions made them work."
 seo_description = "A recap of Nintendo Systems' AWS Summit Japan 2026 session on the Switch 2 GameChat backend, analyzing WebRTC, SFU design, multi-region deployment, DynamoDB-based service discovery, webhook splitting, OpenTelemetry, and how additional invites sidestep consistency problems."
 tags = ["AWS", "Nintendo", "Switch 2", "WebRTC", "DynamoDB", "realtime", "architecture", "AWS Summit Japan 2026"]
 categories = ["tech"]

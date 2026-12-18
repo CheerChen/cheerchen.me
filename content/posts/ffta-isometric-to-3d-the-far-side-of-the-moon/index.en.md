@@ -2,6 +2,7 @@
 date = '2026-09-08T06:00:00+09:00'
 draft = false
 title = 'From Isometric to 3D: Rebuilding the FFTA Battle Board and the "Far Side of the Moon" Problem'
+description = "FFTA's battle maps were only ever drawn from one angle. To rotate them in 3D, I had to fill in the side nobody painted. Four attempts failed before one worked."
 seo_description = "Reverse-engineering map and animation data from the Final Fantasy Tactics Advance (FFTA) GBA ROM to rebuild its 2.5D isometric battle scene as a freely rotating WebGL board. A retrospective on filling in the surfaces the original art never drew — the 'far side of the Moon' — after cube tiling, mirrored textures, text-to-3D, and multi-view diffusion models all failed, and how parametric geometry plus front/back UV projection baking finally worked."
 tags = ["game-dev", "frontend", "troubleshooting", "retrospective", "Three.js", "WebGL", "GBA"]
 categories = ["tech"]

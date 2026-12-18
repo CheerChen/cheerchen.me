@@ -7,6 +7,9 @@ Runs two checks:
    of the same post bundle.
 2. Image references: no bare ![](file.png) for bundle-relative files;
    all shortcode src files must exist in the bundle.
+3. English card descriptions: every index.en.md needs a `description`
+   of at most EN_DESCRIPTION_MAX characters. Without it the home-page card
+   falls back to Hugo's auto summary, which runs ~500 characters in English.
 
 Usage:
     python3 scripts/check-content.py
@@ -25,6 +28,7 @@ BUNDLE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".mp4", ".webm"
 BARE_IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 FIGURE_RE = re.compile(r"{{<\s*(figure|vfigure)\s+([^>]+)>}}")
 SHORTCODE_SRC_RE = re.compile(r'src="([^"]+)"')
+EN_DESCRIPTION_MAX = 180
 
 
 def extract_front_matter(filepath: Path) -> dict | None:
@@ -107,6 +111,24 @@ def check_images() -> list[str]:
     return errors
 
 
+def check_en_descriptions() -> list[str]:
+    """Check that every English post has a short card description."""
+    errors: list[str] = []
+    for md in sorted(CONTENT_DIR.glob("*/index.en.md")):
+        fm = extract_front_matter(md)
+        if fm is None:
+            continue  # reported by check_front_matter
+        desc = (fm.get("description") or "").strip()
+        if not desc:
+            errors.append(f"{md.parent.name}: index.en.md has no description")
+        elif len(desc) > EN_DESCRIPTION_MAX:
+            errors.append(
+                f"{md.parent.name}: index.en.md description is {len(desc)} chars "
+                f"(max {EN_DESCRIPTION_MAX})"
+            )
+    return errors
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Check Hugo content")
     parser.add_argument("--frontmatter", action="store_true", help="Only run front matter check")
@@ -126,6 +148,15 @@ def main() -> None:
             all_errors.extend(fm_errors)
         else:
             print("✅ Front matter is consistent across language versions.")
+
+        desc_errors = check_en_descriptions()
+        if desc_errors:
+            print("\n❌ English description issues:\n")
+            for e in desc_errors:
+                print(f"  {e}")
+            all_errors.extend(desc_errors)
+        else:
+            print("✅ Every English post has a short description.")
 
     if run_img:
         img_errors = check_images()

@@ -2,6 +2,7 @@
 date = '2026-07-04T21:00:00+09:00'
 draft = false
 title = 'Does Every Apple Silicon MacBook Suffer from This Memory Leak? The Pitfalls of macOS CursorUIViewService'
+description = "Activity Monitor showed a process I had never heard of, not responding and holding 3.94 GB of memory. It was the Caps Lock indicator."
 seo_description = "CursorUIViewService, introduced in macOS Sonoma to render Caps Lock and input method indicators, leaks XPC transactions on Apple Silicon—causing main thread livelocks, monotonic memory growth into gigabytes, and 'Not Responding' status in Activity Monitor. Provides a permanent fix by disabling redesigned_text_cursor, along with two workarounds, and analyzes the root cause across hiservices runloop watchdogs, launchd idle-exit decisions, and SIGTERM stalls."
 tags = ["macOS", "Apple Silicon", "troubleshooting", "XPC"]
 categories = ["tech"]

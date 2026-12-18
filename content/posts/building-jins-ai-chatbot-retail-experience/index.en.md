@@ -2,6 +2,7 @@
 date = '2025-06-25T12:00:26+09:00'
 draft = false
 title = 'JINS AI: Bringing Generative AI to Physical Retail — AWS Summit Japan 2025 Retrospective'
+description = "Physical retail in Japan is slow to adopt AI. JINS put an AI shopping assistant into its stores in three months, with a team of three. Here is how it was built."
 seo_description = "A deep dive into how eyewear brand JINS built an in-store AI shopping assistant in 3 months with a 3-person team: exploring RAG architecture, AWS managed services, and solving real-world retail AI adoption challenges."
 tags = ["AI", "AWS", "architecture", "AWS Summit Japan 2025"]
 categories = ["tech"]

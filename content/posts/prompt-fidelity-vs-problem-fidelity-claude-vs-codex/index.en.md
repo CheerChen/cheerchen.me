@@ -2,6 +2,7 @@
 date = '2026-05-22T22:00:00+09:00'
 draft = false
 title = 'When AI Pushes Back: Alignment Philosophies of Claude vs. Codex Through a Misread Algorithm Problem'
+description = "I gave Claude and Codex the same University of Tokyo exam problem, plus my own misreading of it. Codex followed me. Claude quoted the problem back and told me I was wrong."
 seo_description = "Given the exact same graph algorithm problem from the University of Tokyo and the same misread user prompt, Codex followed my flawed assumption while Claude quoted the original problem text to challenge my premise. This is not about who is smarter, but about differing alignment goals—an empirical look at prompt fidelity vs. problem fidelity."
 tags = ["AI", "Claude", "Codex"]
 categories = ["ai-collab"]
