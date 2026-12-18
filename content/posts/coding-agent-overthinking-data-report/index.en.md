@@ -2,6 +2,7 @@
 date = '2026-09-25T12:00:00+09:00'
 draft = false
 title = 'Are Chinese Flash Models Really Faster? Overthinking, Measured in Real Sessions'
+description = "After switching to cheap Flash models, my coding agents kept thinking until they hit the hard limit. So I stopped guessing and measured it in real session logs."
 seo_description = "After switching to Flash models, my coding agents reasoned until they hit the hard limit. I analyzed session logs to compare thinking blocks and violation rates across DeepSeek, GLM, and GPT, and turned the findings into a real-time warning plugin."
 tags = ["generative-ai", "dev-tools", "troubleshooting"]
 categories = ["ai-collab"]

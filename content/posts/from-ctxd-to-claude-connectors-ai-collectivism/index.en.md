@@ -2,6 +2,7 @@
 date = '2026-05-24T20:00:00+09:00'
 draft = false
 title = 'From ctxd to Claude Code Connectors: There Are No Solo Heroes in the AI Era'
+description = "I built ctxd to feed Slack, PRs, Confluence and Jira into Claude Code. A few months later, Claude Code Connectors absorbed 80% of what it did."
 seo_description = "I merged three personal CLI tools—slack-thread-dump, pr-dump, and confluence-dump—into ctxd, and paired it seamlessly with Claude Code skills. But in late April, Claude Code launched Connectors, solving the same problem end-to-end natively. Here is an indie developer's retrospective on facing 'collectivism' in the AI era."
 tags = ["AI", "dev-tools", "Claude Code", "retrospective"]
 categories = ["ai-collab"]

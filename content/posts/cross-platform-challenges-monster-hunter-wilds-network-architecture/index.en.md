@@ -2,6 +2,7 @@
 date = '2025-06-26T12:05:26+09:00'
 draft = false
 title = 'Behind the Scenes of Cross-Platform Play in "Monster Hunter Wilds" — AWS Summit Japan 2025 Retrospective'
+description = "Players complained about almost everything in Monster Hunter Wilds except one thing: multiplayer just worked. This is the network design behind it."
 seo_description = "A deep dive into how Capcom implemented cross-platform play in Monster Hunter Wilds, exploring network architecture designed for millions of concurrent connections, EKS+Fargate choices, and global distributed real-time servers."
 tags = ["AWS", "game-dev", "architecture", "AWS Summit Japan 2025"]
 categories = ["tech"]

@@ -2,6 +2,7 @@
 date = '2026-06-26T12:00:00+09:00'
 draft = false
 title = "Behind TBS's Large-Scale Interactive Live Streaming: AWS Serverless Design — AWS Summit Japan 2026 Recap"
+description = "A morning TV show went interactive, and tens of thousands of viewers hit the API at the same moment. This is how TBS kept it standing on AWS serverless."
 seo_description = "How TBS's interactive streaming platform Kustamie combines Amazon IVS, API Gateway, Lambda, SQS, Step Functions, ElastiCache, and Amazon Nova to serve tens of thousands of concurrent viewers, covering load testing, multi-tier caching, async design, and AI content moderation trade-offs."
 tags = ["AWS", "Serverless", "architecture", "Amazon IVS", "generative-ai", "AWS Summit Japan 2026"]
 categories = ["tech"]

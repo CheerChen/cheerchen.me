@@ -2,6 +2,7 @@
 date = '2025-06-26T05:25:26+09:00'
 draft = false
 title = 'How Did PlayStation™Network Voice Chat Migrate to Amazon EKS? — AWS Summit Japan 2025 Session Recap'
+description = "Voice chat is the worst kind of workload to move onto Kubernetes: restart a pod and a conversation drops. Sony moved PSN voice chat to EKS anyway, with Agones."
 seo_description = "A deep dive into how Sony Interactive Entertainment migrated PSN's voice chat (a long-lived-connection application) to Amazon EKS, using Agones to solve session continuity and elastic scaling challenges. AWS Summit Japan 2025 session notes."
 tags = ["AWS", "Kubernetes", "cloud-native", "game-dev", "architecture", "AWS Summit Japan 2025"]
 categories = ["tech"]

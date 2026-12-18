@@ -2,6 +2,7 @@
 date = '2026-07-24T18:00:00+09:00'
 draft = false
 title = 'Wrong Git Account Again? Conditional Includes & Multi-Account Isolation for GitHub CLI / AI Agents'
+description = "I pushed a commit to a company repo with my personal email. Again. This time I fixed it for good, for Git, GitHub CLI and AI agents alike."
 seo_description = "Solve Git multi-identity management and GitHub CLI (gh) account switching issues. Learn how to fix erroneous commits, use Git conditional includes, and deploy a transparent Shell wrapper for seamless, automated account isolation across terminals and AI agents."
 tags = ["Git", "GitHub", "dev-tools", "Claude Code", "best-practices"]
 categories = ["tech"]
